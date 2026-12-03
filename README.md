@@ -1,2 +1,44 @@
-# onyu-home-proxmox
-# onyu-home-proxmox
+# onyu-home
+
+홈 서버 구성의 시작점입니다. 각 VM의 역할과 배포 방법은 VM 저장소의 README를 봅니다.
+
+## VM 개요
+
+| 대상 | 역할 | 저장소 / 브랜치 |
+|---|---|---|
+| Proxmox 호스트 | 가상화 호스트, nginx-lxc (Nginx Proxy Manager LXC) | `proxmox` / main |
+| service-vm (192.168.1.13) | 홈 서비스 묶음 (Docker) | `onyu-home-service-vm` / deploy |
+| album-vm (192.168.1.17) | Immich 사진 서버 (Docker) | `onyu-home-album-vm` / deploy |
+| dev-vm | 개발·테스트 (백업 대상 아님) | `onyu-home-dev-vm` / deploy |
+| storage (raspberrypi) | MinIO, restic 백업, S3 동기화 | `onyu-home-storage` / main |
+
+## 저장소
+
+- `onyu-home-proxmox`: 이 저장소. Proxmox 호스트와 nginx-lxc 설치 스크립트
+- `onyu-home-service-vm`: service-vm 저장소 (deploy 브랜치)
+- `onyu-home-album-vm`: album-vm 저장소 (deploy 브랜치)
+- `onyu-home-dev-vm`: dev-vm 저장소 (deploy 브랜치)
+- `onyu-home-storage`: storage 저장소 (main 브랜치)
+
+## 운영 원칙
+
+1. 변경은 먼저 승인을 받은 뒤 진행합니다.
+2. compose 변경은 VM 저장소의 `deploy` 브랜치에 반영한 뒤, Portainer에서 해당 스택을 git 재배포(Pull and redeploy)합니다. proxmox와 storage는 main 브랜치입니다.
+3. 환경변수 값은 Portainer 스택 Env에서만 관리합니다. 각 스택 폴더의 `.env`는 `scripts/env-pull.py`가 받아 둔 백업 사본이며 git에 올라가지 않습니다.
+4. 아래는 git 밖에서 직접 관리합니다.
+   - Portainer 자체
+   - portainer-agent: VM의 `/opt/setup` 아래 클론본으로 실행 (VM의 `restart.sh` 참고)
+   - `/etc/local.d/rclone.start` (service-vm, album-vm)
+   - crontab (storage 호스트)
+
+## 백업과 복구
+
+- 백업 구성과 실행 시각: [storage/BACKUP.md](storage/BACKUP.md)
+- 복구 절차: [storage/RESTORE.md](storage/RESTORE.md)
+- dev-vm은 백업 대상이 아닙니다.
+
+## 문제가 생기면
+
+1. 백업 실패: ntfy 알림을 받고 storage의 `~/.log/*-summary.log`를 봅니다.
+2. 서비스 장애: Portainer에서 해당 스택의 상태와 컨테이너 로그를 봅니다.
+3. VM별 세부 확인은 각 VM 저장소의 README를 봅니다.
