@@ -14,11 +14,11 @@
 
 ## 저장소
 
-- `onyu-home-proxmox`: 이 저장소. Proxmox 호스트와 nginx-lxc 설치 스크립트
-- `onyu-home-service-vm`: service-vm 저장소 (deploy 브랜치)
-- `onyu-home-album-vm`: album-vm 저장소 (deploy 브랜치)
-- `onyu-home-dev-vm`: dev-vm 저장소 (deploy 브랜치)
-- `onyu-home-storage`: storage 저장소 (main 브랜치)
+- [onyu-home-proxmox](https://github.com/saintkim12/onyu-home-proxmox): 이 저장소. Proxmox 호스트와 nginx-lxc 설치 스크립트 (main)
+- [onyu-home-service-vm](https://github.com/saintkim12/onyu-home-service-vm): service-vm (deploy)
+- [onyu-home-album-vm](https://github.com/saintkim12/onyu-home-album-vm): album-vm (deploy)
+- [onyu-home-dev-vm](https://github.com/saintkim12/onyu-home-dev-vm): dev-vm (deploy)
+- [onyu-home-storage](https://github.com/saintkim12/onyu-home-storage): storage (main)
 
 ## 운영 원칙
 
@@ -26,8 +26,7 @@
 2. compose 변경은 VM 저장소의 `deploy` 브랜치에 반영한 뒤, Portainer에서 해당 스택을 git 재배포(Pull and redeploy)합니다. proxmox와 storage는 main 브랜치입니다.
 3. 환경변수 값은 Portainer 스택 Env에서만 관리합니다. 각 스택 폴더의 `.env`는 `scripts/env-pull.py`가 받아 둔 백업 사본이며 git에 올라가지 않습니다.
 4. 아래는 git 밖에서 직접 관리합니다.
-   - Portainer 자체
-   - portainer-agent: VM의 `/opt/setup` 아래 클론본으로 실행 (VM의 `restart.sh` 참고)
+   - Portainer 자체와 portainer-agent: 실행 중인 인스턴스는 VM의 `/opt/setup` 아래에 있고 수동으로 동기화합니다. 저장소의 `service-vm/portainer/docker-compose.yaml`과 `*/portainer-agent/docker-compose.yaml`은 참고용 사본입니다.
    - `/etc/local.d/rclone.start` (service-vm, album-vm)
    - crontab (storage 호스트)
 
