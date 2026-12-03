@@ -24,7 +24,7 @@
 
 1. 변경은 먼저 승인을 받은 뒤 진행합니다.
 2. compose 변경은 VM 저장소의 `deploy` 브랜치에 반영한 뒤, Portainer에서 해당 스택을 git 재배포(Pull and redeploy)합니다. proxmox와 storage는 main 브랜치입니다.
-3. 환경변수 값은 Portainer 스택 Env에서만 관리합니다. 각 스택 폴더의 `.env`는 git 밖의 비공개 도구가 Portainer에서 받아 둔 백업 사본이며 git에 올라가지 않습니다.
+3. 환경변수 값은 Portainer 스택 Env에서만 관리합니다. 각 스택 폴더의 `.env`는 git 밖의 비공개 도구가 Portainer에서 받아 둔 백업 사본입니다. 이 사본은 로컬 작업 복사본(git 무시 파일)에만 있고 서버에는 없습니다. 서버에서 쓰이는 값의 원본은 Portainer Env입니다.
 4. 아래는 git 밖에서 직접 관리합니다.
    - Portainer 자체와 portainer-agent: 실행 중인 인스턴스는 VM의 `/opt/setup` 아래에 있고 수동으로 동기화합니다. 저장소의 compose는 참고용 사본입니다: [service-vm](https://github.com/saintkim12/onyu-home-service-vm/blob/deploy/portainer/docker-compose.yaml), [album-vm](https://github.com/saintkim12/onyu-home-album-vm/blob/deploy/portainer-agent/docker-compose.yaml), [dev-vm](https://github.com/saintkim12/onyu-home-dev-vm/blob/deploy/portainer-agent/docker-compose.yaml)
    - `/etc/local.d/rclone.start` (service-vm, album-vm)
