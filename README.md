@@ -32,8 +32,8 @@
 
 ## 백업과 복구
 
-- 백업 구성과 실행 시각: [BACKUP.md](https://github.com/saintkim12/onyu-home-storage/blob/main/BACKUP.md)
-- 복구 절차: [RESTORE.md](https://github.com/saintkim12/onyu-home-storage/blob/main/RESTORE.md)
+- 백업 구성과 실행 시각: [BACKUP.md](https://github.com/saintkim12/onyu-home-storage/blob/deploy/BACKUP.md)
+- 복구 절차: [RESTORE.md](https://github.com/saintkim12/onyu-home-storage/blob/deploy/RESTORE.md)
 - dev-vm은 백업 대상이 아닙니다.
 
 ## 문제가 생기면
